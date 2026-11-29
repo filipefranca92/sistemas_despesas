@@ -1,107 +1,153 @@
-# Sistema de Controle de Despesas
+# Sistema de Gestão Financeira Pessoal
 
-Sistema web desenvolvido em **Python/Django** para gerenciamento e controle de despesas pessoais. A aplicação permite cadastrar, editar, excluir e consultar despesas, além de disponibilizar filtros por mês e ano, cálculo automático dos gastos mensais e paginação dos registros.
-
----
-
-## Visão Geral
-
-O Sistema de Controle de Despesas foi criado para auxiliar usuários no acompanhamento de seus gastos, proporcionando uma interface simples e objetiva para registro e consulta de despesas.
-
-A aplicação foi desenvolvida utilizando o framework **Django**, seguindo o padrão **MVC (Model-View-Template)**, com persistência de dados em banco **MySQL**.
+Sistema web desenvolvido em Python/Django para gerenciamento de despesas e rendas pessoais, permitindo o controle financeiro através de uma interface web e de uma API REST.
 
 ---
 
-## Funcionalidades
+# Sobre o Projeto
 
-### Cadastro de Despesas
+O Sistema de Gestão Financeira Pessoal foi desenvolvido com o objetivo de auxiliar usuários no acompanhamento de receitas e despesas, proporcionando organização financeira, consulta de históricos e categorização dos registros.
 
-* Registro de novas despesas.
-* Informações armazenadas:
-
-  * Valor
-  * Descrição
-  * Categoria
-  * Data de cadastro
-
-### Edição de Despesas
-
-* Atualização de registros existentes.
-* Alteração de valor, descrição e categoria.
-
-### Exclusão de Despesas
-
-* Remoção segura de registros cadastrados.
-
-### Histórico de Despesas
-
-* Visualização de todas as despesas cadastradas.
-* Ordenação por data.
-
-### Filtros
-
-* Consulta por:
-
-  * Mês
-  * Ano
-
-### Resumo Financeiro
-
-* Cálculo automático do total gasto no período selecionado.
-
-### Paginação
-
-* Exibição de 5 registros por página para melhor desempenho e usabilidade.
+A aplicação possui autenticação de usuários, controle de acesso individual aos dados e API REST para integração com aplicações externas.
 
 ---
 
-## Categorias Disponíveis
+# Principais Funcionalidades
 
-O sistema possui categorias pré-definidas:
+## Autenticação de Usuários
 
-* Aluguel
-* Luz
-* Água
-* Internet/TV
-* Mercado
-* Petshop
-* Lazer
-* Transporte
-* Outros
+- Cadastro de novos usuários.
+- Login utilizando autenticação nativa do Django.
+- Login automático após o registro.
+- Controle de acesso por usuário.
 
 ---
 
-## Tecnologias Utilizadas
+## Gestão de Despesas
 
-### Backend
+Permite:
 
-* Python 3.x
-* Django 6.x
+- Cadastrar despesas.
+- Editar despesas.
+- Excluir despesas.
+- Consultar histórico de despesas.
+- Filtrar por mês e ano.
+- Visualizar total de gastos do período.
 
-### Banco de Dados
+### Informações registradas
 
-* MySQL
-
-### Frontend
-
-* HTML5
-* CSS3
-* Django Templates
-
-### Bibliotecas Utilizadas
-
-* Django ORM
-* Django Paginator
-* Django Transactions
+- Valor
+- Descrição
+- Categoria
+- Forma de pagamento
+- Data de cadastro
+- Usuário responsável
 
 ---
 
-## Arquitetura do Projeto
+## Gestão de Rendas
+
+Permite:
+
+- Registrar receitas financeiras.
+- Consultar rendas por usuário.
+- Disponibilização via API REST.
+
+---
+
+## Categorias
+
+As despesas podem ser classificadas por categorias.
+
+Exemplos:
+
+- Alimentação
+- Transporte
+- Moradia
+- Lazer
+- Educação
+- Outros
+
+---
+
+## Formas de Pagamento
+
+As despesas podem ser associadas a:
+
+- Dinheiro
+- PIX
+- Cartão de Crédito
+- Cartão de Débito
+- Transferência Bancária
+
+---
+
+## Histórico Financeiro
+
+Recursos disponíveis:
+
+- Consulta por período.
+- Ordenação por data.
+- Paginação dos resultados.
+- Cálculo automático dos gastos mensais.
+
+---
+
+## API REST
+
+A aplicação disponibiliza endpoints REST para integração com outros sistemas.
+
+### Recursos disponíveis
+
+- Categorias
+- Formas de Pagamento
+- Despesas
+- Rendas
+
+### Operações suportadas
+
+- GET
+- POST
+- PUT
+- PATCH
+- DELETE
+
+---
+
+# Tecnologias Utilizadas
+
+## Backend
+
+- Python 3
+- Django 6
+- Django REST Framework
+
+## Banco de Dados
+
+- MySQL
+- PostgreSQL (compatível)
+
+## Frontend
+
+- HTML5
+- CSS3
+- Django Templates
+
+## Servidor
+
+- Gunicorn
+- WhiteNoise
+
+---
+
+# Estrutura do Projeto
 
 ```text
 sistemas_despesas/
 │
 ├── manage.py
+├── requirements.txt
+├── Procfile
 │
 ├── projeto_despesas/
 │   ├── settings.py
@@ -110,171 +156,220 @@ sistemas_despesas/
 │   └── wsgi.py
 │
 ├── despesas/
-│   ├── migrations/
-│   ├── templates/
-│   │   └── despesas/
-│   │       ├── home.html
-│   │       ├── listar.html
-│   │       ├── adicionar.html
-│   │       ├── editar.html
-│   │       └── excluir.html
-│   │
+│   ├── admin.py
 │   ├── models.py
 │   ├── views.py
+│   ├── serializers.py
 │   ├── urls.py
-│   └── admin.py
+│   ├── tests.py
+│   └── migrations/
 │
-└── db.sqlite3
+└── templates/
 ```
 
 ---
 
-## Modelo de Dados
+# Modelo de Dados
 
-### Entidade: Despesa
+## Categoria
 
-| Campo     | Tipo             |
-| --------- | ---------------- |
-| id        | Auto Increment   |
-| valor     | Float            |
-| descricao | Text             |
-| data      | Date             |
-| categoria | CharField        |
-| usuario   | ForeignKey(User) |
+Representa a classificação da despesa.
+
+| Campo | Tipo |
+|---------|---------|
+| id | Auto Increment |
+| nome | CharField |
 
 ---
 
-## Regras de Negócio
+## FormaDePagamento
 
-### Cadastro
+Representa o método utilizado para pagamento.
 
-* Toda despesa deve possuir valor, descrição e categoria.
-
-### Data
-
-* A data é gerada automaticamente no momento do cadastro.
-
-### Categoria
-
-* Deve pertencer à lista de categorias previamente definida.
-
-### Exclusão
-
-* A remoção é permanente.
-
-### Histórico
-
-* As consultas podem ser filtradas por mês e ano.
+| Campo | Tipo |
+|---------|---------|
+| id | Auto Increment |
+| nome | CharField |
 
 ---
 
-## Segurança e Integridade
+## Despesa
 
-O projeto utiliza recursos nativos do Django para garantir integridade dos dados:
+Registro principal de gastos.
 
-### Transações Atômicas
+| Campo | Tipo |
+|---------|---------|
+| id | Auto Increment |
+| valor | DecimalField |
+| descricao | TextField |
+| data | DateField |
+| categoria | ForeignKey |
+| forma_pagamento | ForeignKey |
+| usuario | ForeignKey(User) |
+
+---
+
+## Renda
+
+Registro de receitas financeiras.
+
+| Campo | Tipo |
+|---------|---------|
+| id | Auto Increment |
+| valor | DecimalField |
+| descricao | CharField |
+| data | DateField |
+| usuario | ForeignKey(User) |
+
+---
+
+# Relacionamentos
+
+```text
+Usuário
+│
+├── Renda
+│
+└── Despesa
+      │
+      ├── Categoria
+      └── Forma de Pagamento
+```
+
+---
+
+# Segurança
+
+## Autenticação
+
+Utiliza o sistema nativo do Django.
+
+Recursos:
+
+- Login obrigatório para acesso ao sistema.
+- Sessões autenticadas.
+- Controle de permissões.
+
+---
+
+## Isolamento de Dados
+
+Cada usuário visualiza apenas seus próprios registros.
+
+Exemplo:
+
+```python
+Despesa.objects.filter(usuario=request.user)
+```
+
+---
+
+## Proteção de Registros
+
+Durante edição ou exclusão:
+
+```python
+get_object_or_404(
+    Despesa,
+    id=id,
+    usuario=request.user
+)
+```
+
+Impede acesso a registros de outros usuários.
+
+---
+
+## Transações Atômicas
 
 Operações críticas utilizam:
 
 ```python
-@transaction.atomic
+transaction.atomic()
 ```
 
-Garantindo que alterações sejam concluídas integralmente ou revertidas em caso de falha.
-
-### Bloqueio de Registro
-
-Utilização de:
-
-```python
-select_for_update()
-```
-
-para evitar conflitos de edição simultânea.
+Garantindo integridade dos dados.
 
 ---
 
-## Instalação
+# Performance
 
-### 1. Clonar o Repositório
+## Paginação
 
-```bash
-git clone https://github.com/seu-usuario/sistema-despesas.git
+Listagem de despesas dividida em páginas com 5 registros.
+
+---
+
+## Cache
+
+A API de despesas utiliza cache por 5 minutos.
+
+```python
+cache_page(60 * 5)
 ```
 
-### 2. Acessar o Diretório
+---
+
+## Indexação
+
+O campo de data possui índice para otimizar consultas por período.
+
+---
+
+# Instalação
+
+## Clonar o Repositório
 
 ```bash
-cd sistema-despesas
+git clone <repositorio>
 ```
 
-### 3. Criar Ambiente Virtual
+## Acessar a Pasta
+
+```bash
+cd sistemas_despesas
+```
+
+## Criar Ambiente Virtual
 
 ```bash
 python -m venv venv
 ```
 
-### 4. Ativar Ambiente Virtual
+## Ativar Ambiente Virtual
 
-Windows:
+### Windows
 
 ```bash
 venv\Scripts\activate
 ```
 
-Linux/Mac:
+### Linux/Mac
 
 ```bash
 source venv/bin/activate
 ```
 
-### 5. Instalar Dependências
+---
+
+## Instalar Dependências
 
 ```bash
-pip install django
-pip install mysqlclient
+pip install -r requirements.txt
 ```
 
 ---
 
-## Configuração do Banco de Dados
-
-No arquivo:
-
-```python
-projeto_despesas/settings.py
-```
-
-Configure as credenciais do MySQL:
-
-```python
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'despesas_db',
-        'USER': 'seu_usuario',
-        'PASSWORD': 'sua_senha',
-        'HOST': '127.0.0.1',
-        'PORT': '3306',
-    }
-}
-```
-
----
-
-## Executando as Migrações
+# Executar Migrações
 
 ```bash
 python manage.py makemigrations
-```
-
-```bash
 python manage.py migrate
 ```
 
 ---
 
-## Criando Usuário Administrador
+# Criar Usuário Administrador
 
 ```bash
 python manage.py createsuperuser
@@ -282,13 +377,13 @@ python manage.py createsuperuser
 
 ---
 
-## Executando o Projeto
+# Executar Aplicação
 
 ```bash
 python manage.py runserver
 ```
 
-A aplicação estará disponível em:
+Acesse:
 
 ```text
 http://127.0.0.1:8000
@@ -296,39 +391,63 @@ http://127.0.0.1:8000
 
 ---
 
-## Rotas da Aplicação
+# Rotas da Aplicação
 
-| URL              | Descrição             |
-| ---------------- | --------------------- |
-| `/`              | Página inicial        |
-| `/historico/`    | Histórico de despesas |
-| `/adicionar/`    | Cadastro de despesa   |
-| `/editar/<id>/`  | Edição de despesa     |
-| `/excluir/<id>/` | Exclusão de despesa   |
+## Interface Web
 
----
-
-## Melhorias Futuras
-
-* Sistema completo de autenticação.
-* Controle de despesas por usuário.
-* Dashboard com gráficos.
-* Exportação para Excel e PDF.
-* Relatórios financeiros.
-* Categorias personalizadas.
-* API REST com Django REST Framework.
-* Responsividade para dispositivos móveis.
+| URL | Descrição |
+|-------|------------|
+| / | Página inicial |
+| /historico/ | Histórico de despesas |
+| /adicionar/ | Cadastro de despesas |
+| /editar/<id>/ | Edição |
+| /excluir/<id>/ | Exclusão |
 
 ---
 
-## Licença
+## API REST
 
-Este projeto é distribuído para fins acadêmicos e de aprendizado. A utilização em ambiente produtivo deve incluir adequações de segurança, autenticação, gerenciamento de credenciais e configurações de produção.
+| Endpoint |
+|------------|
+| /api/categorias/ |
+| /api/formas-pagamento/ |
+| /api/despesas/ |
+| /api/rendas/ |
 
 ---
 
-## Autor
+# Painel Administrativo
 
-**Sistema de Controle de Despesas**
+O sistema utiliza o Django Admin para gerenciamento dos dados.
 
-Desenvolvido utilizando Python, Django e MySQL para gerenciamento eficiente de despesas pessoais e acompanhamento financeiro.
+Através do painel administrativo é possível:
+
+- Gerenciar usuários.
+- Gerenciar categorias.
+- Gerenciar formas de pagamento.
+- Gerenciar despesas.
+- Gerenciar rendas.
+
+Acesso padrão:
+
+```text
+/admin/
+```
+
+---
+
+# Possíveis Evoluções
+
+- Dashboard com gráficos financeiros.
+- Relatórios em PDF.
+- Exportação para Excel.
+- Metas financeiras.
+- Controle de orçamento mensal.
+- Notificações de vencimento.
+- Aplicativo mobile.
+
+---
+
+# Licença
+
+Projeto desenvolvido para fins acadêmicos e de aprendizagem, podendo ser expandido para utilização em ambientes corporativos mediante adequações de segurança e infraestrutura.

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Importar Extrato - Sistema de Despesas</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f7fb;
+            color: #33475b;
+            margin: 0;
+            padding: 0;
+        }
+        nav {
+            background-color: #ffffff;
+            padding: 15px 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav a {
+            text-decoration: none;
+            color: #33475b;
+            font-weight: bold;
+            font-size: 15px;
+            margin-right: 20px;
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #5b9bd5;
+        }
+        .nav-logo {
+            color: #5b9bd5;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .btn-logout {
+            background: none;
+            border: none;
+            color: #ff6b6b;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 15px;
+            font-family: inherit;
+            padding: 0;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            box-sizing: border-box;
+        }
+        h1 {
+            color: #5b9bd5;
+            margin-top: 0;
+            font-size: 26px;
+        }
+        .guia-box {
+            background-color: #f8fbff;
+            border: 1px solid #d6e4f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .guia-box p {
+            margin: 5px 0 0 0;
+            color: #4a607a;
+            font-size: 14px;
+        }
+        .btn-modelo {
+            background-color: #52b788;
+            color: white;
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        .btn-modelo:hover {
+            background-color: #40916c;
+        }
+        .upload-box {
+            border: 2px dashed #8faadc;
+            background-color: #f8fbff;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .upload-box input[type="file"] {
+            margin: 15px 0;
+            font-size: 14px;
+            color: #33475b;
+        }
+        .btn-primary {
+            background-color: #5b9bd5;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: #4a82b8;
+        }
+        .btn-confirmar {
+            background-color: #52b788;
+            color: white;
+            border: none;
+            padding: 13px 26px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .btn-confirmar:hover {
+            background-color: #40916c;
+        }
+        .alert-erro {
+            background-color: #ffe8e8;
+            color: #c92a2a;
+            border: 1px solid #ffa8a8;
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .alert-sucesso {
+            background-color: #ebfbee;
+            color: #2b8a3e;
+            border: 1px solid #b2f2bb;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #e2ebf5;
+            font-size: 14px;
+        }
+        th {
+            background-color: #f8fbff;
+            color: #4a607a;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+        td input[type="text"], td input[type="date"], td select {
+            width: 100%;
+            padding: 7px 9px;
+            border: 1px solid #d6e4f0;
+            border-radius: 6px;
+            color: #33475b;
+            box-sizing: border-box;
+        }
+        .badge-auto {
+            display: inline-block;
+            background-color: #d3f9d8;
+            color: #2b8a3e;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 7px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+        .badge-manual {
+            display: inline-block;
+            background-color: #fff3bf;
+            color: #e67700;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 7px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div>
+            <span class="nav-logo" style="margin-right: 25px;">Sistema de Despesas</span>
+            <a href="{% url 'listar' %}">Meu Histórico</a>
+            <a href="{% url 'importar' %}" style="color: #5b9bd5;">Importar Extrato</a>
+        </div>
+        <div>
+            <span style="margin-right: 20px; color: #7f8c8d; font-size: 15px;">Olá, <strong>{{ user.username }}</strong>!</span>
+            <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn-logout">Sair</button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Importação Inteligente de Despesas</h1>
+
+        <div class="guia-box">
+            <div>
+                <strong>Como funciona para qualquer usuário:</strong>
+                <p>Envie uma planilha <strong>Excel (.xlsx)</strong>, <strong>CSV (.csv)</strong> ou o extrato bancário <strong>(.ofx)</strong> baixado direto do app do seu banco. O sistema identifica as categorias automaticamente para você revisar antes de salvar.</p>
+            </div>
+            <a href="{% url 'exportar' %}?modelo=1" class="btn-modelo">Baixar Planilha Modelo (.xlsx)</a>
+        </div>
+
+        {% if erro %}
+            <div class="alert-erro">{{ erro }}</div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data" class="upload-box">
+            {% csrf_token %}
+            <input type="hidden" name="acao" value="analisar">
+            <div><strong>Selecione o arquivo do seu extrato ou planilha:</strong></div>
+            <div>
+                <input type="file" name="arquivo" accept=".xlsx,.csv,.ofx" required>
+            </div>
+            <button type="submit" class="btn-primary">Analisar e Categorizar Automaticamente</button>
+        </form>
+
+        {% if itens_revisao %}
+            <div class="alert-sucesso">
+                Foram encontrados <strong>{{ total_itens }}</strong> lançamentos. O motor inteligente classificou automaticamente <strong>{{ qtd_automaticas }}</strong> despesas com base no seu histórico e palavras-chave. Revise abaixo antes de gravar:
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="acao" value="confirmar">
+                <input type="hidden" name="total_itens" value="{{ total_itens }}">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">Salvar</th>
+                            <th style="width: 140px;">Data</th>
+                            <th>Descrição</th>
+                            <th style="width: 110px;">Valor (R$)</th>
+                            <th style="width: 210px;">Categoria</th>
+                            <th style="width: 190px;">Forma de Pagamento</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in itens_revisao %}
+                        <tr>
+                            <td style="text-align: center;">
+                                <input type="checkbox" name="incluir_{{ forloop.counter0 }}" checked>
+                            </td>
+                            <td>
+                                <input type="date" name="data_{{ forloop.counter0 }}" value="{{ item.data }}" required>
+                            </td>
+                            <td>
+                                <input type="text" name="descricao_{{ forloop.counter0 }}" value="{{ item.descricao }}" required>
+                            </td>
+                            <td>
+                                <input type="text" name="valor_{{ forloop.counter0 }}" value="{{ item.valor }}" required>
+                            </td>
+                            <td>
+                                <select name="categoria_{{ forloop.counter0 }}">
+                                    <option value="">-- Sem Categoria --</option>
+                                    {% for cat in categorias %}
+                                        <option value="{{ cat.id }}" {% if cat.id == item.categoria_id %}selected{% endif %}>{{ cat.nome }}</option>
+                                    {% endfor %}
+                                </select>
+                                {% if item.automatica %}
+                                    <span class="badge-auto">Sugerida automaticamente</span>
+                                {% else %}
+                                    <span class="badge-manual">Definir manualmente</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <select name="forma_pagamento_{{ forloop.counter0 }}">
+                                    <option value="">-- Não informada --</option>
+                                    {% for pag in formas_pagamento %}
+                                        <option value="{{ pag.id }}" {% if pag.id == item.forma_pagamento_id %}selected{% endif %}>{{ pag.nome }}</option>
+                                    {% endfor %}
+                                </select>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <a href="{% url 'listar' %}" style="color: #7f8c8d; text-decoration: none; font-weight: bold;">Cancelar e Voltar</a>
+                    <button type="submit" class="btn-confirmar">Confirmar Importação no Histórico</button>
+                </div>
+            </form>
+        {% endif %}
+    </div>
+
+</body>
+</html>

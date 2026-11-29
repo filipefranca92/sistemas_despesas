@@ -16,6 +16,8 @@ urlpatterns = [
     path('adicionar/', views.adicionar_despesa, name='adicionar'),
     path('editar/<int:id>/', views.editar_despesa, name='editar'),
     path('excluir/<int:id>/', views.excluir_despesa, name='excluir'),
+    path('exportar/', views.exportar_despesas, name='exportar'),
+    path('importar/', views.importar_despesas, name='importar'),
 
     # --- Rotas da API RESTful (Geradas dinamicamente pelo Router) ---
     path('api/', include(router.urls)),

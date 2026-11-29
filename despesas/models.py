@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
+from django.utils import timezone
 from decimal import Decimal
 
 # 1. Modelo: Forma de Pagamento
@@ -21,7 +22,7 @@ class Despesa(models.Model):
     # max_digits=10 e decimal_places=2 permitem valores até 99.999.999,99
     valor = models.DecimalField(max_digits=10, decimal_places=2)
     descricao = models.TextField()
-    data = models.DateField(auto_now_add=True, db_index=True)
+    data = models.DateField(default=timezone.now, db_index=True)
     
     # Relações com os modelos acima
     categoria = models.ForeignKey(
